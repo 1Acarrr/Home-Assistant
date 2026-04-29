@@ -1,15 +1,15 @@
-# 🏠 Akıllı Ev Kontrol Sistemi (Smart Home Control System)
+# 🏠 Smart Home Control System (Akıllı Ev Kontrol Sistemi)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React Native](https://img.shields.io/badge/React_Native-0.83.0-61DAFB?logo=react&logoColor=white)](https://reactnative.dev/)
 [![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB-FFCA28?logo=firebase&logoColor=white)](https://firebase.google.com/)
 [![ESP32](https://img.shields.io/badge/ESP32-WROOM--32-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/)
 
-Bu proje, **ESP32** mikroişlemci tabanlı, **Firebase Realtime Database** entegrasyonlu ve **React Native** mobil uygulaması ile yönetilen kapsamlı bir **Akıllı Ev Otomasyon ve Güvenlik Sistemi**'dir. Mikroişlemciler dersi kapsamında geliştirilen bu sistem, hem donanım hem de yazılım katmanlarını modern IoT prensipleriyle birleştirir.
+A comprehensive **Smart Home Automation and Security System** based on the **ESP32** microcontroller, integrated with **Firebase Realtime Database**, and managed via a **React Native** mobile application. Developed as part of a Microprocessors course, this system combines hardware and software layers with modern IoT principles.
 
 ---
 
-## 📱 Uygulama Görselleri
+## 📱 Application Screenshots
 
 <div align="center">
   <img src="assets/screenshots/001.jpg" width="200" alt="Home Screen"/>
@@ -25,86 +25,86 @@ Bu proje, **ESP32** mikroişlemci tabanlı, **Firebase Realtime Database** enteg
 
 ---
 
-## 🚀 Temel Özellikler
+## 🚀 Key Features
 
-- **💡 Akıllı Aydınlatma**: Firebase ve HTTP Server üzerinden anlık LED kontrolü.
-- **🔥 Yangın Güvenliği**: MQ-2 sensörü ile duman/gaz algılama ve sesli uyarı.
-- **🛡️ Güvenlik Sistemi**: PIR sensörü ile hareket algılama ve anlık bildirimler.
-- **⚠️ Deprem Koruma**: MPU6050 ile sarsıntı algılama ve otomatik "Afet Modu" aktivasyonu.
-- **🚪 Akıllı Kapı**: Servo motor kontrollü kapı açma/kapatma sistemi.
-- **⚡ Gerçek Zamanlı İzleme**: Sensör verilerinin mobil uygulama üzerinden anlık takibi.
-- **🏗️ Non-Blocking Mimari**: Firebase gecikmelerini önleyen Queue tabanlı yazılım yapısı.
+- **💡 Smart Lighting**: Real-time LED control via Firebase and HTTP Server.
+- **🔥 Fire Safety**: Smoke and gas detection with MQ-2 sensor and audible alerts.
+- **🛡️ Security System**: Motion detection using PIR sensor with instant mobile notifications.
+- **⚠️ Earthquake Protection**: Shake detection with MPU6050 and automatic "Disaster Mode" activation.
+- **🚪 Smart Door**: Door lock/unlock mechanism controlled by a Servo motor.
+- **⚡ Real-time Monitoring**: Live tracking of sensor data through the mobile app.
+- **🏗️ Non-Blocking Architecture**: Queue-based software structure to prevent Firebase latency.
 
 ---
 
-## 🛠️ Teknolojik Altyapı
+## 🛠️ Technological Stack
 
-### Donanım Katmanı
-- **ESP32 (WROOM-32)**: Ana işlemci ve WiFi birimi (240MHz dual-core).
-- **Sensörler**: MQ-2 (Duman/Gaz), PIR (Hareket), MPU6050 (6-Eksen İvme/Jiroskop).
-- **Aktüatörler**: Servo Motor (Kapı), Buzzer (Sesli Alarm), LED (Aydınlatma).
+### Hardware Layer
+- **ESP32 (WROOM-32)**: Main controller and WiFi unit (240MHz dual-core).
+- **Sensors**: MQ-2 (Smoke/Gas), PIR (Motion), MPU6050 (6-Axis Accel/Gyro).
+- **Actuators**: Servo Motor (Door), Buzzer (Alarm), LED (Lighting).
 
-### Yazılım Katmanı
+### Software Layer
 - **Firmware**: C++ / Arduino Framework.
-- **Bulut**: Firebase Realtime Database (RTDB).
-- **Mobil**: React Native (JavaScript/TypeScript).
-- **Protokoller**: HTTP REST API, I2C, PWM, WiFi.
+- **Cloud**: Firebase Realtime Database (RTDB).
+- **Mobile**: React Native (JavaScript/TypeScript).
+- **Protocols**: HTTP REST API, I2C, PWM, WiFi.
 
 ---
 
-## 🔌 Donanım Bağlantı Şeması
+## 🔌 Hardware Pin Mapping
 
-| Bileşen | Pin (GPIO) | Tip | Görev |
+| Component | Pin (GPIO) | Type | Purpose |
 | :--- | :---: | :---: | :--- |
-| **LED** | 26 | Output | Aydınlatma Kontrolü |
-| **Servo Motor** | 25 | PWM | Kapı Kilidi / Mekanizması |
-| **Buzzer** | 27 | Output | Sesli Uyarı ve Alarm |
-| **PIR Sensör** | 33 | Input | Hareket Algılama |
-| **MQ-2 Sensör** | 34 | Analog | Duman ve Gaz Algılama |
-| **MPU6050 (SDA)** | 21 | I2C | Sarsıntı (Deprem) Verisi |
-| **MPU6050 (SCL)** | 22 | I2C | Sarsıntı (Deprem) Verisi |
+| **LED** | 26 | Output | Lighting Control |
+| **Servo Motor** | 25 | PWM | Door Lock Mechanism |
+| **Buzzer** | 27 | Output | Audible Warning & Alarm |
+| **PIR Sensor** | 33 | Input | Motion Detection |
+| **MQ-2 Sensor** | 34 | Analog | Smoke & Gas Detection |
+| **MPU6050 (SDA)** | 21 | I2C | Earthquake/Shake Data |
+| **MPU6050 (SCL)** | 22 | I2C | Earthquake/Shake Data |
 
 ---
 
-## 📡 Sistem Mimarisi
+## 📡 System Architecture
 
-Sistem, Firebase'in gecikme yaratabileceği durumlarda (örneğin ışık açma) doğrudan HTTP isteği gönderen, ancak durum senkronizasyonu için Firebase'i kullanan hibrit bir yapıya sahiptir.
+The system features a hybrid structure that sends direct HTTP requests for latency-sensitive tasks (like toggling lights) while using Firebase for global state synchronization.
 
 ```mermaid
 graph TD
-    A[React Native Mobil Uygulama] <-->|Realtime Data Sync| B(Firebase Realtime DB)
-    B <-->|REST API / JSON| C[ESP32 Denetleyici]
+    A[React Native Mobile App] <-->|Realtime Data Sync| B(Firebase Realtime DB)
+    B <-->|REST API / JSON| C[ESP32 Controller]
     C -->|GPIO / PWM| D[LED, Servo, Buzzer]
-    E[MQ-2, PIR, MPU6050 Sensörleri] -->|Analog/I2C| C
+    E[MQ-2, PIR, MPU6050 Sensors] -->|Analog/I2C| C
     A -->|Direct Command| C
 ```
 
 ---
 
-## ⚙️ Kurulum ve Çalıştırma
+## ⚙️ Installation and Setup
 
-### 1. ESP32 Kurulumu
-1. `esp32_firebase_complete_control.ino` dosyasını Arduino IDE ile açın.
-2. Kod içerisindeki `WIFI_SSID` ve `WIFI_PASSWORD` bilgilerini güncelleyin.
-3. Firebase `DATABASE_URL` ve `DATABASE_SECRET` bilgilerini girin.
-4. `ArduinoJson` ve `ESP32Servo` kütüphanelerini yükledikten sonra kodu karta yükleyin.
+### 1. ESP32 Setup
+1. Open the `esp32_firebase_complete_control.ino` file in Arduino IDE.
+2. Update `WIFI_SSID` and `WIFI_PASSWORD` with your credentials.
+3. Enter your Firebase `DATABASE_URL` and `DATABASE_SECRET`.
+4. Install required libraries (`ArduinoJson`, `ESP32Servo`) and upload the code to your ESP32.
 
-### 2. Mobil Uygulama Kurulumu
-1. `MyApp` klasörüne girin: `cd MyApp`
-2. Paketleri yükleyin: `npm install`
-3. Firebase projenizden aldığınız `google-services.json` dosyasını `android/app/` dizinine yerleştirin.
-4. Uygulamayı başlatın: `npx react-native run-android`
-
----
-
-## 📈 Performans ve Optimizasyon
-- **Tepki Süresi**: Aydınlatma ve servo kontrolü < 50ms (HTTP Server entegrasyonu).
-- **Hata Yönetimi**: WiFi kopmalarında otomatik yeniden bağlanma ve Firebase yazma kuyruğu.
-- **Afet Senaryosu**: Deprem algılandığı anda tüm elektrik sistemini kesme ve kapıları kilitleme özelliği.
+### 2. Mobile App Setup
+1. Navigate to the `MyApp` directory: `cd MyApp`
+2. Install dependencies: `npm install`
+3. Place your Firebase `google-services.json` file in the `android/app/` directory.
+4. Launch the application: `npx react-native run-android`
 
 ---
 
-## 👨‍💻 Geliştirici
+## 📈 Performance & Optimization
+- **Response Time**: Lighting and servo control < 50ms (via HTTP Server integration).
+- **Error Handling**: Automatic WiFi reconnection and background Firebase write queue.
+- **Disaster Scenario**: Instant power cutoff and door locking upon earthquake detection.
+
+---
+
+## 👨‍💻 Developer
 **İsa Acar**
 - 📧 Email: [isacar72@gmail.com](mailto:isacar72@gmail.com)
 - 🐙 GitHub: [@1Acarrr](https://github.com/1Acarrr)
@@ -112,5 +112,5 @@ graph TD
 
 ---
 
-## 📄 Lisans
-Bu proje MIT Lisansı ile lisanslanmıştır. Detaylar için `LICENSE` dosyasına göz atabilirsiniz.
+## 📄 License
+This project is licensed under the MIT License - see the `LICENSE` file for details.
