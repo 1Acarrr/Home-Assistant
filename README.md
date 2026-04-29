@@ -9,7 +9,7 @@ A comprehensive **Smart Home Automation and Security System** based on the **ESP
 
 ---
 
-## 📱 Application Screenshots
+## Application Screenshots
 
 <div align="center">
   <img src="assets/screenshots/001.jpg" width="200" alt="Home Screen"/>
@@ -25,19 +25,19 @@ A comprehensive **Smart Home Automation and Security System** based on the **ESP
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-- **💡 Smart Lighting**: Real-time LED control via Firebase and HTTP Server.
-- **🔥 Fire Safety**: Smoke and gas detection with MQ-2 sensor and audible alerts.
-- **🛡️ Security System**: Motion detection using PIR sensor with instant mobile notifications.
-- **⚠️ Earthquake Protection**: Shake detection with MPU6050 and automatic "Disaster Mode" activation.
-- **🚪 Smart Door**: Door lock/unlock mechanism controlled by a Servo motor.
-- **⚡ Real-time Monitoring**: Live tracking of sensor data through the mobile app.
-- **🏗️ Non-Blocking Architecture**: Queue-based software structure to prevent Firebase latency.
+- **Smart Lighting**: Real-time LED control via Firebase and HTTP Server.
+- **Fire Safety**: Smoke and gas detection with MQ-2 sensor and audible alerts.
+- **Security System**: Motion detection using PIR sensor with instant mobile notifications.
+- **Earthquake Protection**: Shake detection with MPU6050 and automatic "Disaster Mode" activation.
+- **Smart Door**: Door lock/unlock mechanism controlled by a Servo motor.
+- **Real-time Monitoring**: Live tracking of sensor data through the mobile app.
+- **Non-Blocking Architecture**: Queue-based software structure to prevent Firebase latency.
 
 ---
 
-## 🛠️ Technological Stack
+## Technological Stack
 
 ### Hardware Layer
 - **ESP32 (WROOM-32)**: Main controller and WiFi unit (240MHz dual-core).
@@ -52,7 +52,7 @@ A comprehensive **Smart Home Automation and Security System** based on the **ESP
 
 ---
 
-## 🔌 Hardware Pin Mapping
+## Hardware Pin Mapping
 
 | Component | Pin (GPIO) | Type | Purpose |
 | :--- | :---: | :---: | :--- |
@@ -66,7 +66,7 @@ A comprehensive **Smart Home Automation and Security System** based on the **ESP
 
 ---
 
-## 📡 System Architecture
+## System Architecture
 
 The system features a hybrid structure that sends direct HTTP requests for latency-sensitive tasks (like toggling lights) while using Firebase for global state synchronization.
 
@@ -81,7 +81,7 @@ graph TD
 
 ---
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### 1. ESP32 Setup
 1. Open the `esp32_firebase_complete_control.ino` file in Arduino IDE.
@@ -97,20 +97,20 @@ graph TD
 
 ---
 
-## 📈 Performance & Optimization
+## Performance & Optimization
 - **Response Time**: Lighting and servo control < 50ms (via HTTP Server integration).
 - **Error Handling**: Automatic WiFi reconnection and background Firebase write queue.
 - **Disaster Scenario**: Instant power cutoff and door locking upon earthquake detection.
 
 ---
 
-## 👨‍💻 Developer
+## Developer
 **İsa Acar**
-- 📧 Email: [isacar72@gmail.com](mailto:isacar72@gmail.com)
-- 🐙 GitHub: [@1Acarrr](https://github.com/1Acarrr)
-- 💼 LinkedIn: [İsa Acar](https://www.linkedin.com/in/isacar/)
+- Email: [isacar72@gmail.com](mailto:isacar72@gmail.com)
+- GitHub: [@1Acarrr](https://github.com/1Acarrr)
+- LinkedIn: [İsa Acar](https://www.linkedin.com/in/isacar/)
 
 ---
 
-## 📄 License
+## License
 This project is licensed under the MIT License - see the `LICENSE` file for details.
