@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "706245315448",
+    "project_id": "homeassistant-57acc",
+    "storage_bucket": "homeassistant-57acc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:706245315448:android:236ddbc78278943706968d",
+        "android_client_info": {
+          "package_name": "com.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTVEG10YRuGnE0Wq_8jAI6YE6GEXn1Wjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

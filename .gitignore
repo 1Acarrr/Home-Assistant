@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# React Native (MyApp)
+MyApp/node_modules/
+MyApp/.gradle/
+MyApp/android/app/build/
+MyApp/android/.gradle/
+MyApp/android/local.properties
+MyApp/ios/Pods/
+MyApp/ios/build/
+MyApp/.idea/
+MyApp/.expo/
+
+# Temporary and backup files
+*.swp
+*.bak
+*~
+
+# Project specific
+uygulama_gorselleri/
+.vscode/
+C:/rn_build/
